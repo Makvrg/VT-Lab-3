@@ -2,7 +2,7 @@ package forcharacters.enums;
 
 import forcharacters.characters.Humanoid;
 import forenvironment.forchopped.Chopped;
-import forenvironment.forchopped.ChoppingProgress;
+import forenvironment.forchopped.enums.ChoppingProgress;
 
 public enum Role {
 
@@ -12,14 +12,14 @@ public enum Role {
             if (target instanceof Chopped chopped) {
                 if (chopped.getChopped() != ChoppingProgress.CHOPPED) {
                     System.out.println(actor.getName() +
-                            " приступил к рубке " +
-                            chopped.getTitle());
-                    chopped.setChopped();
+                                       " приступил к рубке " +
+                                       chopped.getTitle());
+                    chopped.setChoppedOneStage();
                 } else {
                     System.out.println(actor.getName() +
-                            " захотел порубить " +
-                            chopped.getTitle() +
-                            ", но оно уже порублено");
+                                       " захотел порубить " +
+                                       chopped.getTitle() +
+                                       ", но оно уже порублено");
                 }
             } else {  // Реализовать исключение
                 System.out.println(actor.getName() +
@@ -34,10 +34,11 @@ public enum Role {
         this.title = title;
     }
 
-    public abstract void action(Humanoid actor, Object target);
-
     @Override
     public String toString() {
         return title;
     }
+
+    public abstract void action(Humanoid actor, Object target);
+
 }

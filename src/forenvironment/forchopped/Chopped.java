@@ -1,5 +1,7 @@
 package forenvironment.forchopped;
 
+import forenvironment.forchopped.enums.ChoppingProgress;
+
 public abstract class Chopped {
 
     private final String title;
@@ -14,9 +16,21 @@ public abstract class Chopped {
         this.chopped = chopped;
     }
 
-    public abstract void setChopped();
+    protected void setChopped(ChoppingProgress choppingProgress) {
+        if (choppingProgress == ChoppingProgress.CHOPPED) {
+            setChoppedToFull();
+        }
+        if (choppingProgress.compareTo(chopped) > 0) {
+            chopped = choppingProgress;
+        }
+    }
 
-    public abstract void setChopped(ChoppingProgress status);
+    public abstract void setChoppedOneStage();
+
+    public void setChoppedToFull() {
+        chopped = ChoppingProgress.CHOPPED;
+        System.out.println(title + " полностью срублено");
+    }
 
     public String getTitle() {
         return title;

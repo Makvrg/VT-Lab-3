@@ -1,4 +1,4 @@
-package forenvironment.forchopped;
+package forenvironment.forchopped.enums;
 
 public enum ChoppingProgress {
 
