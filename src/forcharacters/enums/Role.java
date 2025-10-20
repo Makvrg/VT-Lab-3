@@ -21,7 +21,7 @@ public enum Role {
                                        chopped.getTitle() +
                                        ", но оно уже порублено");
                 }
-            } else {  // Реализовать исключение
+            } else {  // TODO Реализовать исключение
                 System.out.println(actor.getName() +
                                    " захотел порубить то, что нельзя");
             }
