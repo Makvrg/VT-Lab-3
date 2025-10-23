@@ -46,10 +46,10 @@ public abstract class AbstractEvent {
 
     @Override
     public String toString() {
-        return "AbstractEvent{" +
-                "source=" + ((WorldObject) source).getName() +
-                ", properties=" + properties +
-                '}';
+        return "AbstractEvent{"
+                + "source=" + ((WorldObject) source).getName()
+                + ", properties=" + properties
+                + '}';
     }
 
     @Override
@@ -59,8 +59,8 @@ public abstract class AbstractEvent {
         AbstractEvent event = (AbstractEvent) object;
         return Objects.equals(
                     ((WorldObject) source).getName(),
-                    ((WorldObject) event.source).getName()) &&
-               Objects.equals(properties, event.properties);
+                    ((WorldObject) event.source).getName())
+                && Objects.equals(properties, event.properties);
     }
 
     @Override
@@ -91,9 +91,9 @@ public abstract class AbstractEvent {
 
         @Override
         public String toString() {
-            return "EmptyNoticeableSingleton{" +
-                    super.toString() +
-                    "}";
+            return "EmptyNoticeableSingleton{"
+                    + super.toString()
+                    + "}";
         }
     }
 

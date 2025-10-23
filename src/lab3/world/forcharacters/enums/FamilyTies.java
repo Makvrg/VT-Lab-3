@@ -2,14 +2,8 @@ package lab3.world.forcharacters.enums;
 
 public enum FamilyTies {
 
-    HUSBAND("Муж"),
-    WIFE("Жена"),
-    MOTHER("Мама"),
-    FATHER("Папа"),
     GODFATHER("Кум"),
-    GODMOTHER("Кума"),
-    SON("Сын"),
-    DAUGHTER("Дочь");
+    GODMOTHER("Кума");
 
     private final String title;
 

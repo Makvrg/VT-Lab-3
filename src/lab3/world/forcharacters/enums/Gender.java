@@ -3,8 +3,7 @@ package lab3.world.forcharacters.enums;
 public enum Gender {
 
     MAN("Мужчина"),
-    WOMAN("Женщина"),
-    GENDERLESS("Бесполый");
+    WOMAN("Женщина");
 
     private final String title;
 

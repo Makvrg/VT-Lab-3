@@ -43,16 +43,16 @@ public class Humanoid extends Entity implements HasArms,
 
         if (!eventCollectionsIsValid(builder.heardForAllTime, builder.heardNow)) {
             throw new IllegalArgumentException(
-                    "Множество услышанных за всё время должно содержать" +
-                            " множество тех, кого персонаж слышит прямо сейчас");
+                    "Множество услышанных за всё время должно содержать"
+                            + " множество тех, кого персонаж слышит прямо сейчас");
         }
         this.heardForAllTime.addAll(builder.heardForAllTime);
         this.heardNow.addAll(builder.heardNow);
 
         if (!eventCollectionsIsValid(builder.seenForAllTime, builder.seenNow)) {
             throw new IllegalArgumentException(
-                    "Множество увиденных за всё время должно содержать" +
-                            " множество тех, кого персонаж видит прямо сейчас");
+                    "Множество увиденных за всё время должно содержать"
+                            + " множество тех, кого персонаж видит прямо сейчас");
         }
         this.heardForAllTime.addAll(builder.heardForAllTime);
         this.heardNow.addAll(builder.heardNow);
@@ -64,15 +64,15 @@ public class Humanoid extends Entity implements HasArms,
                                             Collection<AbstractEvent> now) {
         Set<Noticeable> noticeablesNow =
                 now.stream()
-                        .map(AbstractEvent::getSource)
-                        .collect(Collectors.toSet());
+                   .map(AbstractEvent::getSource)
+                   .collect(Collectors.toSet());
         if (noticeablesNow.size() > forAllTime.size()) {
             return false;
         }
         Set<Noticeable> noticeablesForAllTime =
                 forAllTime.stream()
-                        .map(AbstractEvent::getSource)
-                        .collect(Collectors.toSet());
+                          .map(AbstractEvent::getSource)
+                          .collect(Collectors.toSet());
         return noticeablesForAllTime.containsAll(noticeablesNow);
     }
 
@@ -84,11 +84,11 @@ public class Humanoid extends Entity implements HasArms,
     @Override
     public void stretchArms() {
         if (countOfStretchArms != 0) {
-            System.out.println(super.getName() +
-                               " снова вытянул руки по швам");
+            System.out.println(super.getName()
+                               + " снова вытянул руки по швам");
         } else {
-            System.out.println(super.getName() +
-                               " вытянул руки по швам");
+            System.out.println(super.getName()
+                               + " вытянул руки по швам");
         }
         countOfStretchArms++;
     }
@@ -107,9 +107,9 @@ public class Humanoid extends Entity implements HasArms,
 
     @Override
     public void hear(AbstractEvent eventHear) {
-        System.out.println(super.getName() + " услышал и запомнил " +
-                ((WorldObject) eventHear.getSource()).getName() +
-                " со статусами: " + eventHear.getProperties().toString());
+        System.out.println(super.getName() + " услышал и запомнил "
+                + ((WorldObject) eventHear.getSource()).getName()
+                + " со статусами: " + eventHear.getProperties().toString());
         heardForAllTime.add(eventHear);
         heardNow.add(eventHear);
     }
@@ -128,8 +128,8 @@ public class Humanoid extends Entity implements HasArms,
     public void breakHeard(Noticeable audible) {
         for (AbstractEvent event : heardNow) {
             if (event.getSource().equals(audible)) {
-                System.out.println(super.getName() + " перестал слышать " +
-                        ((WorldObject) event.getSource()).getName());
+                System.out.println(super.getName() + " перестал слышать "
+                        + ((WorldObject) event.getSource()).getName());
                 heardNow.remove(event);
                 return;
             }
@@ -205,12 +205,6 @@ public class Humanoid extends Entity implements HasArms,
     }
 
     @Override
-    public boolean hasHeardNow(Noticeable audible,
-                               Collection<Status> statuses) {
-        return buildHasMethodByObjects(audible, statuses, heardNow);
-    }
-
-    @Override
     public boolean hasHeardNow(String name, Gender gender) {
         return buildHasMethodByNamesGender(name, gender, heardNow);
     }
@@ -218,9 +212,9 @@ public class Humanoid extends Entity implements HasArms,
 
     @Override
     public void see(AbstractEvent eventSeen) {
-        System.out.println(super.getName() + " увидел и запомнил " +
-                ((WorldObject) eventSeen.getSource()).getName() +
-                " со статусами: " + eventSeen.getProperties().toString());
+        System.out.println(super.getName() + " увидел и запомнил "
+                + ((WorldObject) eventSeen.getSource()).getName()
+                + " со статусами: " + eventSeen.getProperties().toString());
         seenForAllTime.add(eventSeen);
         seenNow.add(eventSeen);
     }
@@ -239,8 +233,8 @@ public class Humanoid extends Entity implements HasArms,
     public void breakSeen(Noticeable target) {
         for (AbstractEvent event : seenNow) {
             if (event.getSource().equals(target)) {
-                System.out.println(super.getName() + " перестал видеть " +
-                        ((WorldObject) event.getSource()).getName());
+                System.out.println(super.getName() + " перестал видеть "
+                        + ((WorldObject) event.getSource()).getName());
                 seenNow.remove(event);
                 return;
             }
@@ -248,20 +242,8 @@ public class Humanoid extends Entity implements HasArms,
     }
 
     @Override
-    public boolean hasSeenForAllTime(Noticeable target,
-                                     Collection<Status> statuses) {
-        return buildHasMethodByObjects(target, statuses, seenForAllTime);
-    }
-
-    @Override
     public boolean hasSeenForAllTime(String name, Gender gender) {
         return buildHasMethodByNamesGender(name, gender, seenForAllTime);
-    }
-
-    @Override
-    public boolean hasSeenNow(Noticeable target,
-                              Collection<Status> statuses) {
-        return buildHasMethodByObjects(target, statuses, seenNow);
     }
 
     @Override
@@ -271,15 +253,15 @@ public class Humanoid extends Entity implements HasArms,
 
     @Override
     public String toString() {
-        return "Humanoid{" +
-                super.toString() +
-                "countOfStretchArms=" + countOfStretchArms +
-                ", roles=" + roles +
-                ", heardForAllTime=" + heardForAllTime +
-                ", heardNow=" + heardNow +
-                ", seenForAllTime=" + seenForAllTime +
-                ", seenNow=" + seenNow +
-                '}';
+        return "Humanoid{"
+                + super.toString()
+                + "countOfStretchArms=" + countOfStretchArms
+                + ", roles=" + roles
+                + ", heardForAllTime=" + heardForAllTime
+                + ", heardNow=" + heardNow
+                + ", seenForAllTime=" + seenForAllTime
+                + ", seenNow=" + seenNow
+                + '}';
     }
 
     @Override
@@ -287,16 +269,16 @@ public class Humanoid extends Entity implements HasArms,
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
         Humanoid humanoid = (Humanoid) object;
-        return Objects.equals(super.getName(), humanoid.getName()) &&
-               Objects.equals(super.getGender(), humanoid.getGender()) &&
-               Objects.equals(super.getFamilyTies(), humanoid.getFamilyTies()) &&
-               Objects.equals(super.getStatuses(), humanoid.getStatuses()) &&
-               countOfStretchArms == humanoid.countOfStretchArms &&
-               Objects.equals(roles, humanoid.roles) &&
-               Objects.equals(heardForAllTime, humanoid.heardForAllTime) &&
-               Objects.equals(heardNow, humanoid.heardNow) &&
-               Objects.equals(seenForAllTime, humanoid.seenForAllTime) &&
-               Objects.equals(seenNow, humanoid.seenNow);
+        return Objects.equals(super.getName(), humanoid.getName())
+                && Objects.equals(super.getGender(), humanoid.getGender())
+                && Objects.equals(super.getFamilyTies(), humanoid.getFamilyTies())
+                && Objects.equals(super.getStatuses(), humanoid.getStatuses())
+                && countOfStretchArms == humanoid.countOfStretchArms
+                && Objects.equals(roles, humanoid.roles)
+                && Objects.equals(heardForAllTime, humanoid.heardForAllTime)
+                && Objects.equals(heardNow, humanoid.heardNow)
+                && Objects.equals(seenForAllTime, humanoid.seenForAllTime)
+                && Objects.equals(seenNow, humanoid.seenNow);
     }
 
     @Override

@@ -9,6 +9,7 @@ import lab3.world.forcharacters.enums.Role;
 import lab3.world.forcharacters.enums.Status;
 import lab3.world.forcharacters.exceptions.IsNoChopped;
 import lab3.world.forcharacters.exceptions.IsNoRole;
+import lab3.world.forcharacters.interfaces.sensitivity.Noticeable;
 import lab3.world.forcharacters.interfaces.sensitivity.events.AbstractEvent;
 import lab3.world.forcharacters.interfaces.sensitivity.events.EventHear;
 import lab3.world.forcharacters.interfaces.sensitivity.events.EventSeen;
@@ -29,7 +30,6 @@ public class Plot {
         Humanoid lemon = new Humanoid.HumanoidBuilder()
                 .name("Лимон")
                 .gender(Gender.MAN)
-                .familyTies(List.of(FamilyTies.FATHER))
                 .statuses(List.of(Status.RUNS))
                 .countOfStretchArms(0)
                 .build();
@@ -37,7 +37,6 @@ public class Plot {
         Humanoid sonLemon = new Humanoid.HumanoidBuilder()
                 .name("Лимончик-Сын")
                 .gender(Gender.MAN)
-                .familyTies(List.of(FamilyTies.SON))
                 .statuses(List.of(Status.RUNS))
                 .countOfStretchArms(0)
                 .build();
@@ -45,7 +44,6 @@ public class Plot {
         Humanoid daughterLemon = new Humanoid.HumanoidBuilder()
                 .name("Лимончик-Дочь")
                 .gender(Gender.WOMAN)
-                .familyTies(List.of(FamilyTies.DAUGHTER))
                 .statuses(List.of(Status.RUNS))
                 .countOfStretchArms(0)
                 .heardForAllTime(
@@ -81,8 +79,12 @@ public class Plot {
                 new EventSeen(sonLemon, sonLemon.getStatuses()),
                 new EventSeen(daughterLemon, daughterLemon.getStatuses())
         );
-        lemon.see(lemonSeenEvents);
-        lemon.hear(lemonHearEvents);
+        for (AbstractEvent event : lemonSeenEvents) {
+            lemon.see(event);
+        }
+        for (AbstractEvent event : lemonHearEvents) {
+            lemon.hear(event);
+        }
 
         List<AbstractEvent> sonLemonHearEvents = List.of(
                 new EventHear(lemon, lemon.getStatuses()),
@@ -92,8 +94,12 @@ public class Plot {
                 new EventSeen(lemon, lemon.getStatuses()),
                 new EventSeen(daughterLemon, daughterLemon.getStatuses())
         );
-        sonLemon.see(sonLemonSeenEvents);
-        sonLemon.hear(sonLemonHearEvents);
+        for (AbstractEvent event : sonLemonSeenEvents) {
+            sonLemon.see(event);
+        }
+        for (AbstractEvent event : sonLemonHearEvents) {
+            sonLemon.hear(event);
+        }
 
 
         System.out.println();
@@ -108,7 +114,7 @@ public class Plot {
         Humanoid pumpkin = new Humanoid.HumanoidBuilder()
                 .name("Тыква")
                 .gender(Gender.MAN)
-                .familyTies(List.of(FamilyTies.GODFATHER, FamilyTies.HUSBAND))
+                .familyTies(List.of(FamilyTies.GODFATHER))
                 .statuses(List.of(Status.RUNS, Status.DYSPNEA, Status.FATIGUE))
                 .build();
         Humanoid blueberry = new Humanoid.HumanoidBuilder()
@@ -132,21 +138,27 @@ public class Plot {
         Humanoid pumpkinGirl = new Humanoid.HumanoidBuilder()
                 .name("Тыквочка")
                 .gender(Gender.WOMAN)
-                .familyTies(List.of(FamilyTies.GODMOTHER, FamilyTies.WIFE))
+                .familyTies(List.of(FamilyTies.GODMOTHER))
                 .statuses(List.of(Status.RUNS, Status.DYSPNEA, Status.FATIGUE))
                 .build();
-        grape.beHear(List.of(pumpkin, blueberry, peas, pear, pumpkinGirl));
-        grape.beSeen(List.of(pumpkin, blueberry, peas, pear, pumpkinGirl));
-        pumpkin.beHear(List.of(grape, blueberry, peas, pear, pumpkinGirl));
-        pumpkin.beSeen(List.of(grape, blueberry, peas, pear, pumpkinGirl));
-        blueberry.beHear(List.of(pumpkin, grape, peas, pear, pumpkinGirl));
-        blueberry.beSeen(List.of(pumpkin, grape, peas, pear, pumpkinGirl));
-        peas.beHear(List.of(pumpkin, grape, blueberry, pear, pumpkinGirl));
-        peas.beSeen(List.of(pumpkin, grape, blueberry, pear, pumpkinGirl));
-        pear.beHear(List.of(pumpkin, grape, peas, blueberry, pumpkinGirl));
-        pear.beSeen(List.of(pumpkin, grape, peas, blueberry, pumpkinGirl));
-        pumpkinGirl.beHear(List.of(pumpkin, grape, peas, blueberry, pear));
-        pumpkinGirl.beSeen(List.of(pumpkin, grape, peas, blueberry, pear));
+
+        List.of(pumpkin, blueberry, peas, pear, pumpkinGirl).forEach(grape::beHear);
+        List.of(pumpkin, blueberry, peas, pear, pumpkinGirl).forEach(grape::beSeen);
+
+        List.of(grape, blueberry, peas, pear, pumpkinGirl).forEach(pumpkin::beHear);
+        List.of(grape, blueberry, peas, pear, pumpkinGirl).forEach(pumpkin::beHear);
+
+        List.of(pumpkin, grape, peas, pear, pumpkinGirl).forEach(blueberry::beHear);
+        List.of(pumpkin, grape, peas, pear, pumpkinGirl).forEach(blueberry::beHear);
+
+        List.of(pumpkin, grape, blueberry, pear, pumpkinGirl).forEach(peas::beHear);
+        List.of(pumpkin, grape, blueberry, pear, pumpkinGirl).forEach(peas::beHear);
+
+        List.of(pumpkin, grape, peas, blueberry, pumpkinGirl).forEach(pear::beHear);
+        List.of(pumpkin, grape, peas, blueberry, pumpkinGirl).forEach(pear::beHear);
+
+        List.of(pumpkin, grape, peas, blueberry, pear).forEach(pumpkinGirl::beHear);
+        List.of(pumpkin, grape, peas, blueberry, pear).forEach(pumpkinGirl::beHear);
 
 
         Humanoid onion = new Humanoid.HumanoidBuilder()
@@ -197,22 +209,24 @@ public class Plot {
         try {
             Role.WOODCUTTER.action(woodChopper, oak);
         } catch (IsNoRole e) {
-            System.out.println("Я поймал исключение о недоступной роли!" +
-                               e.getMessage());
+            System.out.println("Я поймал исключение о недоступной роли!"
+                    + e.getMessage());
         } catch (IsNoChopped e) {
-            System.out.println("Я поймал исключение о неразрубаемом объекте!" +
-                    e.getMessage());
+            System.out.println("Я поймал исключение о неразрубаемом объекте!"
+                    + e.getMessage());
         }
 
         System.out.println(woodChopper.getName() + " глядит на ");
         for (AbstractEvent event : woodChopper.getSeenNow()) {
-            System.out.print(((WorldObject) event.getSource()).getName() +
-                    " " + event.getProperties() + " ");
+            System.out.print(((WorldObject) event.getSource()).getName()
+                    + " " + event.getProperties() + " ");
         }
 
         System.out.println();
 
-        woodChopper.breakSeen(List.of(lemon, sonLemon, daughterLemon));
+        for (Noticeable noticeable : List.of(lemon, sonLemon, daughterLemon)) {
+            woodChopper.breakSeen(noticeable);
+        }
 
         System.out.println("Не прошло и четверти часа");
 
@@ -239,14 +253,14 @@ public class Plot {
                 new EventSeen(pear, pear.getStatuses()),
                 new EventSeen(pumpkinGirl, pumpkinGirl.getStatuses())
         );
-        woodChopper.hear(woodChopperHearList);
-        woodChopper.see(woodChopperSeenList);
+        woodChopperHearList.forEach(woodChopper::hear);
+        woodChopperSeenList.forEach(woodChopper::see);
 
         System.out.println(woodChopper.getName() + " знал, что это:");
         for (AbstractEvent event : woodChopper.getSeenNow()) {
-            System.out.println(((Humanoid) event.getSource()).getRoles() + " " +
-                    ((Entity) event.getSource()).getFamilyTies() + " " +
-                    ((WorldObject) event.getSource()).getName());
+            System.out.println(((Humanoid) event.getSource()).getRoles() + " "
+                    + ((Entity) event.getSource()).getFamilyTies() + " "
+                    + ((WorldObject) event.getSource()).getName());
         }
 
         System.out.println();
@@ -272,7 +286,6 @@ public class Plot {
         System.out.print(grape.getName());
 
         grape.didYouSeen(woodChopper, "Чиполлино", Gender.MAN);
-        //System.out.println(grape.didYouSeen(woodChopper, onion, List.of()));
 
     }
 

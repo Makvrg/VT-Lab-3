@@ -17,9 +17,9 @@ public abstract class WorldObject {
 
     @Override
     public String toString() {
-        return "WorldObject{" +
-                "name=" + name +
-                '}';
+        return "WorldObject{"
+                + "name=" + name
+                + '}';
     }
 
 }

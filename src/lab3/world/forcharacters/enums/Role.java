@@ -5,7 +5,6 @@ import lab3.world.forcharacters.exceptions.IsNoChopped;
 import lab3.world.forcharacters.exceptions.IsNoRole;
 import lab3.world.forcharacters.interfaces.HasRole;
 import lab3.world.forenvironment.forchopped.Chopped;
-import lab3.world.forenvironment.forchopped.enums.ChoppingProgress;
 
 public enum Role {
 
@@ -16,17 +15,9 @@ public enum Role {
                 throw new IsNoRole(WOODCUTTER.toString());
             }
             if (target instanceof Chopped chopped) {
-                if (chopped.getChopped() != ChoppingProgress.CHOPPED) {
-                    System.out.println(((WorldObject) actor).getName() +
-                                       " приступил к рубке " +
-                                       chopped.getName());
-                    chopped.setChoppedOneStage();
-                } else {
-                    System.out.println(((WorldObject) actor).getName() +
-                                       " захотел порубить " +
-                                       chopped.getName() +
-                                       ", но оно уже порублено");
-                }
+                System.out.println(((WorldObject) actor).getName()
+                                   + " приступил к рубке "
+                                   + chopped.getName());
             } else {
                 throw new IsNoChopped(target.toString());
             }

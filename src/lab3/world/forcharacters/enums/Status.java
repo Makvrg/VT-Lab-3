@@ -14,11 +14,11 @@ public enum Status {
         public void action(HasStatus actor) {
             if (actor.hasStatus(SWEATY_FOREHEAD)) {
                 actor.removeStatus(SWEATY_FOREHEAD);
-                System.out.println(((Entity) actor).getName() +
-                                   " протёр пот со лба");
+                System.out.println(((Entity) actor).getName()
+                                   + " протёр пот со лба");
             } else {
-                System.out.println(((Entity) actor).getName() +
-                                   " протёр свой сухой лоб");
+                System.out.println(((Entity) actor).getName()
+                                   + " протёр свой сухой лоб");
             }
         }
     },
@@ -27,16 +27,16 @@ public enum Status {
         public void action(HasStatus actor) {
             actor.removeStatus(FATIGUE);
             actor.removeStatus(DYSPNEA);
-            System.out.println(((Entity) actor).getName() +
-                               " отдышался и отдохнул");
+            System.out.println(((Entity) actor).getName()
+                               + " отдышался и отдохнул");
         }
     },
     DYSPNEA("Запыхался") {
         @Override
         public void action(HasStatus actor) {
             actor.removeStatus(DYSPNEA);
-            System.out.println(((Entity) actor).getName() +
-                               " отдышался");
+            System.out.println(((Entity) actor).getName()
+                               + " отдышался");
         }
     },
     RUNS("Бежит") {
@@ -44,8 +44,8 @@ public enum Status {
         public void action(HasStatus actor) {
             actor.removeStatus(RUNS);
             actor.addStatus(STANDS_STILL);
-            System.out.println(((Entity) actor).getName() +
-                               " остановился");
+            System.out.println(((Entity) actor).getName()
+                               + " остановился");
         }
     },
     STANDS_STILL("Стоит на месте") {
@@ -53,8 +53,8 @@ public enum Status {
         public void action(HasStatus actor) {
             actor.removeStatus(STANDS_STILL);
             actor.addStatus(RUNS);
-            System.out.println(((Entity) actor).getName() +
-                               " перешёл на бег");
+            System.out.println(((Entity) actor).getName()
+                               + " перешёл на бег");
         }
     };
 

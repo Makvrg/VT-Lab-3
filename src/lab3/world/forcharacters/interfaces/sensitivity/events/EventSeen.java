@@ -18,9 +18,9 @@ public class EventSeen extends AbstractEvent {
 
     @Override
     public String toString() {
-        return "EventSeen{" +
-                super.toString() +
-                "}";
+        return "EventSeen{"
+                + super.toString()
+                + "}";
     }
 
 }

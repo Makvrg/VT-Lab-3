@@ -12,28 +12,17 @@ public interface Listener {
 
     void hear(AbstractEvent eventHear);
 
-    default void hear(Collection<AbstractEvent> eventHears) {
-        eventHears.forEach(this::hear);
-    }
-
     List<AbstractEvent> getHeardForAllTime();
 
     Set<AbstractEvent> getHeardNow();
 
     void breakHeard(Noticeable audible);
 
-    default void breakHeard(Collection<Noticeable> audibles) {
-        audibles.forEach(this::breakHeard);
-    }
-
-    boolean hasHeardForAllTime(Noticeable audible,
-                               Collection<Status> statuses);
-
     boolean hasHeardForAllTime(String name,
                                Gender gender);
 
-    boolean hasHeardNow(Noticeable audible,
-                        Collection<Status> statuses);
+    boolean hasHeardForAllTime(Noticeable audible,
+                               Collection<Status> statuses);
 
     boolean hasHeardNow(String name,
                         Gender gender);

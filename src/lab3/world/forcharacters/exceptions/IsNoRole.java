@@ -6,8 +6,8 @@ public class IsNoRole extends Exception {
 
     @Override
     public String getMessage() {
-        return "Действие этой роли (" + super.getMessage() +
-               ") недоступно в связи с её отсутствием у персонажа";
+        return "Действие этой роли (" + super.getMessage()
+                + ") недоступно в связи с её отсутствием у персонажа";
     }
 
 }

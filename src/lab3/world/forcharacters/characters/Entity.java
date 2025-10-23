@@ -86,12 +86,12 @@ public abstract class Entity extends WorldObject implements HasStatus,
 
     @Override
     public String toString() {
-        return "Entity{" +
-                super.toString() +
-                "gender=" + gender +
-                ", familyTies=" + familyTies +
-                ", statuses=" + statuses +
-                '}';
+        return "Entity{"
+               + super.toString()
+               + "gender=" + gender
+               + ", familyTies=" + familyTies
+               + ", statuses=" + statuses
+               + '}';
     }
 
 }

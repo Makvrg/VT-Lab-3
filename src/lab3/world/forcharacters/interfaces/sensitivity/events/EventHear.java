@@ -18,9 +18,9 @@ public class EventHear extends AbstractEvent {
 
     @Override
     public String toString() {
-        return "EventHear{" +
-                super.toString() +
-                "}";
+        return "EventHear{"
+                + super.toString()
+                + "}";
     }
 
 }
